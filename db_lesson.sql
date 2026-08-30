@@ -1,3 +1,5 @@
+Q1.
+
 mysql> CREATE TABLE departments (
   department_id INT unsigned auto_increment PRIMARY KEY,
   name VARCHAR(20) NOT NULL,
@@ -5,7 +7,11 @@ mysql> CREATE TABLE departments (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+Q2.
+
 mysql> ALTER TABLE people ADD COLUMN department_id INT UNSIGNED NULL AFTER email;
+
+Q3.
 
 mysql> INSERT INTO departments (name)
   VALUES
@@ -15,6 +21,8 @@ mysql> INSERT INTO departments (name)
   ('人事'),
   ('情報システム');
 
+
+  
   mysql> INSERT INTO people (name, department_id)
 VALUES
 ('田中', 1),
@@ -27,6 +35,8 @@ VALUES
 ('中村', 3),
 ('小林', 4),
 ('加藤', 5);
+
+
 
 INSERT INTO reports (person_id, content)
 VALUES
@@ -41,16 +51,34 @@ VALUES
 (15, '明日の予定を確認して必要な準備を進めました。'),
 (16, '今日の業務を振り返りながら問題点を整理しました。');
 
+
+
+Q4.
+
 UPDATE people SET department_id = 1 WHERE department_id IS NULL;
+
+Q5.
 
 SELECT name, age FROM people WHERE gender = 1 ORDER BY age DESC;
 
+Q6.
+
+peopleテーブルから、department_idカラムの値が1のレコードを対象に、name・email・ageカラムを取得します。created_atカラムを基準に古い順に並べます。
+
+
+Q7.
 
 SELECT name FROM people WHERE (age >= 20 AND age < 30 AND gender = 2) OR (age >= 40 AND age < 50 AND gender = 1);
    
+Q8.
+
 SELECT * FROM people WHERE department_id = 1 ORDER BY age ASC;
 
+Q9.
+
 SELECT AVG(age) AS average_age FROM people WHERE department_id = 2 AND gender = 2;
+
+Q10.
 
 SELECT
   people.name,
@@ -61,6 +89,8 @@ INNER JOIN departments
   ON people.department_id = departments.department_id
 INNER JOIN reports
   ON people.person_id = reports.person_id;
+
+Q11.
 
 SELECT people.name
 FROM people
